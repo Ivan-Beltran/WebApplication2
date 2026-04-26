@@ -1,0 +1,103 @@
+﻿@model IEnumerable<WebApplication2.Models.VideoJuego>
+@{
+    ViewData["Title"] = "Videojuegos";
+}
+
+
+<div class="container mt-5">
+    <div class="row text-center mb-5">
+
+        <!-- CATEGORÍAS -->
+        <div class="col-md-3 mb-3">
+            <a asp-controller="Videojuegos" asp-action="BusquedaCategoria" style="text-decoration:none;">
+                <div class="feature-card">
+                    <i class="fas fa-gamepad"></i>
+                    <h5>Categorías</h5>
+                    <p>Explora por tipo de juego</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- MÁS VENDIDOS -->
+        <div class="col-md-3 mb-3">
+            <div class="feature-card">
+                <i class="fas fa-fire"></i>
+                <h5>Más Vendidos</h5>
+                <p>Los juegos más populares</p>
+            </div>
+        </div>
+
+        <!-- NUEVOS -->
+        <div class="col-md-3 mb-3">
+            <a asp-controller="Videojuegos" asp-action="JuegosRecientes" style="text-decoration:none;">
+                <div class="feature-card">
+                    <i class="fas fa-star"></i>
+                    <h5>Nuevos Juegos</h5>
+                    <p>Lo último en la tienda</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- PROMOCIONES -->
+        <div class="col-md-3 mb-3">
+            <a asp-controller="Videojuegos" asp-action="VerPromociones" style="text-decoration:none;">
+                <div class="feature-card">
+                    <i class="fas fa-tags"></i>
+                    <h5>Promociones</h5>
+                    <p>Ofertas especiales</p>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+
+    
+
+    <h2 class="text-center fw-bold mb-4" style="color: #FFD700;"> Videojuegos Disponibles</h2>
+    <div class="row g-4">
+        @foreach (var juego in Model)
+        {
+            <div class="col-md-6 col-lg-4 col-xl-3">
+                <div class="card game-card h-100">
+
+                    <!-- 🔴 BADGE SUPERIOR -->
+                    <div class="badge-top">
+                        @(juego.EdadMinima == 0 ? "TP" : "+" + juego.EdadMinima)
+                    </div>
+
+                    
+
+                    <!-- IMAGEN -->
+                    <img src="@juego.Imagen"
+                         class="card-img-top game-img" />
+
+                    <div class="card-body d-flex flex-column">
+
+                        <!-- TÍTULO -->
+                        <h5 class="card-title fw-bold">
+                            @juego.Titulo
+                        </h5>
+
+
+                        <!-- PRECIO -->
+                        <h4 class="price mt-2">
+                            $@juego.Precio
+                        </h4>
+
+                    </div>
+
+                    <div class="paypal-button-container"
+                         data-price="@juego.Precio.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)" data-id="@juego.Id.ToString()">
+                    </div>
+
+                    <!-- ✅ Aquí aparece el mensaje de pago exitoso -->
+                    <div class="result-message text-success text-center fw-semibold p-2"></div>
+                    
+
+                </div>
+
+            </div>
+        }
+    </div>
+</div>

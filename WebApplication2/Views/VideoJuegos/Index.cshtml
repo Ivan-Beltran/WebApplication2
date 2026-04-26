@@ -1,0 +1,66 @@
+﻿@model IEnumerable<WebApplication2.Models.VideoJuego>
+@{
+    ViewData["Title"] = "Home Page";
+}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold">🎮 Videojuegos Disponibles</h2>
+        <a asp-action="Create" class="btn btn-success">
+            + Nuevo juego
+        </a>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Título</th>
+                        <th>Descripción</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var juego in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@juego.Titulo</td>
+                            <td>@juego.Descripcion</td>
+                            <td>
+                                <span class="badge bg-primary">
+                                    @juego.Categoria.Nombre
+                                </span>
+                            </td>
+                            <td class="text-success fw-bold">
+                                @juego.Precio.ToString("C")
+                            </td>
+
+                            <td class="text-center">
+                                <a asp-action="Edit" asp-route-id="@juego.Id" class="btn btn-warning btn-sm">
+                                    Editar
+                                </a>
+
+                                <a asp-action="Details" asp-route-id="@juego.Id" class="btn btn-info btn-sm">
+                                    Ver
+                                </a>
+
+                                <a asp-action="Delete" asp-route-id="@juego.Id" class="btn btn-danger btn-sm">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>

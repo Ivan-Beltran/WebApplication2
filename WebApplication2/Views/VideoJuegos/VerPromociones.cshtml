@@ -1,0 +1,56 @@
+﻿@model IEnumerable<WebApplication2.Models.VideoJuego>
+@{
+    ViewData["Title"] = "Videojuegos";
+}
+
+
+<h2 class="text-center fw-bold mb-4" style="color: #FFD700;">Juegos en oferta</h2>
+
+<div class="row g-4">
+    @foreach (var juego in Model)
+    {
+        <div class="col-md-6 col-lg-4 col-xl-3">
+            <div class="card game-card h-100 position-relative">
+                
+                <!-- 🔴 EDAD -->
+                <div class="badge-top">
+                    @(juego.EdadMinima == 0 ? "TP" : "+" + juego.EdadMinima)
+                </div>
+                <!-- ❤️ FAVORITO -->
+                <div class="favorite">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+                <!-- IMAGEN -->
+                <img src="@juego.Imagen"
+                     class="card-img-top game-img" />
+                <div class="card-body d-flex flex-column">
+                    <!-- TÍTULO -->
+                    <h5 class="card-title fw-bold">
+                        @juego.Titulo
+                    </h5>
+                    <!-- 💰 PRECIO -->
+                    <div class="mt-2">
+                        <span class="text-danger fw-bold fs-4">
+                            $@juego.Precio
+                        </span>
+                    </div>
+                    <!-- CATEGORÍA -->
+                    <div class="d-flex align-items-center mt-auto">
+                        <i class="fa-solid fa-gamepad me-2 text-warning"></i>
+                        <span class="text-muted">
+                            @juego.Categoria?.Nombre
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div class="promo-ribbon text-center mt-2">
+                <span class="promo-tag">
+                    <i class="fa-solid fa-tag me-1"></i> Precio de promoción
+                </span>
+            </div>
+
+        </div>
+    }
+</div>

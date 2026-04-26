@@ -1,0 +1,71 @@
+﻿@model IEnumerable<WebApplication2.Models.VideoJuego>
+@{
+    Layout = "~/Views/Shared/layout2.cshtml";
+}
+
+<div class="container mt-5">
+
+    <!-- CATEGORIAS -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="categorias-nav">
+
+                <!-- TODAS -->
+                <a href="#" class="cat-btn" onclick="cargarCategoria(null); return false;">
+                    <span class="cat-dot"></span>
+                    Todas
+                </a>
+
+                <!-- LISTA DE CATEGORIAS -->
+                @foreach (var categoria in ViewBag.Categorias)
+                {
+                    <a href="#"
+                       class="cat-btn"
+                       onclick="cargarCategoria(@categoria.Id);return false;">
+                        <span class="cat-dot"></span>
+                        @categoria.Nombre
+                    </a>
+                }
+
+            </div>
+        </div>
+    </div>
+
+    <!-- TITULO -->
+    <h2 class="text-center fw-bold mb-4" style="color:#FFD700;">
+        Videojuegos
+    </h2>
+
+
+    <!-- CONTENEDOR DE JUEGOS -->
+    <div id="contenedorJuegos">
+        <partial name="ListaCategoriaJuegos" model="Model" />
+    </div>
+
+</div>
+
+
+<!-- SCRIPT -->
+<script>
+
+        function cargarCategoria(id) {
+
+        let url = '/VideoJuegos/BusquedaCategoria';  // ← Mayúscula correcta
+
+        if (id != null) {
+            url += '?categoriaId=' + id;
+        }
+
+        fetch(url, {
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'   // ← Este header es el que faltaba
+            }
+        })
+        .then(response => response.text())
+        .then(html => {
+            document.getElementById("contenedorJuegos").innerHTML = html;
+        })
+        .catch(error => console.log(error));
+    }
+
+</script>

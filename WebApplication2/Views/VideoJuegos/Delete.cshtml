@@ -1,0 +1,15 @@
+﻿@model WebApplication2.Models.VideoJuego;
+
+<h2>Eliminar Videojuegos</h2>
+
+<h4>Estas seguruo que deseas eliminar esto</h4>
+
+<div>
+    <strong>@Model.Titulo</strong> - $@Model.Precio
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id"/>
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

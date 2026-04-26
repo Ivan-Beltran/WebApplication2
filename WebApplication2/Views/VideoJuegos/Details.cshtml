@@ -1,0 +1,17 @@
+﻿@model WebApplication2.Models.VideoJuego
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h2>Detalles del videojuego</h2>
+
+<div>
+    <p><strong>Título:</strong> @Model.Titulo</p>
+    <p><strong>Descripcion:</strong> @Model.Descripcion</p>
+    <p><strong>Categoria</strong> @Model.Categoria</p>
+    <p><strong>Precio:</strong> $@Model.Precio</p>
+</div>
+
+
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

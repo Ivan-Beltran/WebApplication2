@@ -1,0 +1,68 @@
+﻿@model WebApplication2.Models.VideoJuego;
+
+<h2>Crear Videojuego</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div class="card shadow p-4">
+        <h3 class="mb-4 text-center">Registrar Videojuego</h3>
+
+        <div class="mb-3">
+            <label class="form-label">Título</label>
+            <input asp-for="Titulo" class="form-control" placeholder="Ingrese el título del juego" />
+            <span asp-validation-for="Titulo" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Precio</label>
+            <input asp-for="Precio" class="form-control" placeholder="Ingrese el precio" />
+            <span asp-validation-for="Precio" class="text-danger"></span>
+        </div>
+
+        <div class="form-check">
+            <input class="form-check-input" asp-for="Oferta" />
+            <label class="form-check-label" asp-for="Oferta">
+                Disponible en oferta
+            </label>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="CategoriaId" class="control-label"></label>
+            <select asp-for="CategoriaId" class="form-control" asp-items="@ViewBag.Categorias">
+                <option value="selected">seleccionar</option>
+            </select>
+
+        </div>
+
+        <div class="form-group">
+            <label for="EdadMinima">Edad mínima</label>
+            <select asp-for="EdadMinima" class="form-control">
+                <option value="0">Todo público</option>
+                <option value="12">12+</option>
+                <option value="15">15+</option>
+                <option value="18">18+</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Descripción</label>
+            <textarea asp-for="Descripcion" class="form-control" rows="4" placeholder="Descripción del juego"></textarea>
+            <span asp-validation-for="Descripcion" class="text-danger"></span>
+        </div>
+
+        
+
+        <div>
+            <label>Imagen</label>
+            <input type="file" name="ArchivoImagen" class="form-control" />
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary px-4">Guardar</button>
+            <a asp-action="Index" class="btn btn-secondary px-4">Cancelar</a>
+        </div>
+
+        
+    </div>
+
+
+</form>
